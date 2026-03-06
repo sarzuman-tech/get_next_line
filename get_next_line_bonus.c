@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sarzuman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/05 17:41:07 by sarzuman          #+#    #+#             */
-/*   Updated: 2026/03/05 17:42:34 by sarzuman         ###   ########.fr       */
+/*   Created: 2026/03/05 17:41:36 by sarzuman          #+#    #+#             */
+/*   Updated: 2026/03/05 17:46:47 by sarzuman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line_bonus.h"
+#include "get_next_line.h"
 
 char	*ft_strdup(const char *s)
 {
@@ -64,12 +64,12 @@ char	*get_next_line(int fd)
 	if (!reminder[fd])
 		reminder[fd] = ft_strdup("");
 	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+		return (NULL);
 	reminder[fd] = bufer_to_reminder(fd, buffer, reminder[fd]);
 	free(buffer);
 	if (!reminder[fd])
-	{
 		return (NULL);
-	}
 	line = get_line_out(reminder[fd]);
 	if (!line || line[0] == '\0')
 	{
@@ -81,14 +81,16 @@ char	*get_next_line(int fd)
 	reminder[fd] = shlifovka(reminder[fd]);
 	return (line);
 }
-
 // int main()
 // {
-// 	int a = open("a.txt", O_RDONLY);
-// 	int b = open("b.txt", O_RDONLY);
+// 	int a = open("test.txt", O_RDONLY);
 
 // 	printf("%s", get_next_line(a));
-// 	printf("%s", get_next_line(b));
 // 	printf("%s", get_next_line(a));
-// 	printf("%s", get_next_line(b));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
 // }

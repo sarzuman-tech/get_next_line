@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sarzuman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/05 17:41:52 by sarzuman          #+#    #+#             */
-/*   Updated: 2026/03/05 17:47:14 by sarzuman         ###   ########.fr       */
+/*   Created: 2026/03/05 17:42:00 by sarzuman          #+#    #+#             */
+/*   Updated: 2026/03/05 17:42:01 by sarzuman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line_bonus.h"
+#include "get_next_line.h"
 
 char	*ft_strchr(const char *s, int c)
 {
@@ -30,9 +30,9 @@ char	*ft_strchr(const char *s, int c)
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
-	char			*arr;
-	size_t			i;
-	size_t			j;
+	char		*arr;
+	size_t		i;
+	size_t		j;
 
 	if (!s1 || !s2)
 		return (NULL);
@@ -67,7 +67,7 @@ char	*bufer_to_reminder(int fd, char *buffer, char *reminder)
 	while (!(ft_strchr(reminder, '\n')) && byte_read != 0)
 	{
 		byte_read = read(fd, buffer, BUFFER_SIZE);
-		if (byte_read == -1)
+		if (byte_read < 0)
 		{
 			free(reminder);
 			reminder = NULL;
@@ -123,7 +123,7 @@ char	*shlifovka(char *reminder)
 	}
 	search_n++;
 	j = 0;
-	new_reminder = malloc(ft_strlen(reminder) - search_n);
+	new_reminder = malloc(ft_strlen(reminder) - search_n + 1);
 	if (!new_reminder)
 	{
 		free(reminder);

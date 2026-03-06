@@ -81,16 +81,16 @@ char	*get_next_line(int fd)
 	reminder = shlifovka(reminder);
 	return (line);
 }
-int main()
-{
-	int a = open("test.txt", O_RDONLY);
+// int main()
+// {
+// 	int a = open("test.txt", O_RDONLY);
 
-	printf("%s", get_next_line(a));
-	printf("%s", get_next_line(a));
-	printf("%s", get_next_line(a));
-	printf("%s", get_next_line(a));
-	printf("%s", get_next_line(a));
-	printf("%s", get_next_line(a));
-	printf("%s", get_next_line(a));
-	printf("%s", get_next_line(a));
-}
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// 	printf("%s", get_next_line(a));
+// }

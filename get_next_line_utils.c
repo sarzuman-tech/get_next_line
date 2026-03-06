@@ -123,7 +123,7 @@ char	*shlifovka(char *reminder)
 	}
 	search_n++;
 	j = 0;
-	new_reminder = malloc(ft_strlen(reminder) - search_n);
+	new_reminder = malloc(ft_strlen(reminder) - search_n + 1);
 	if (!new_reminder)
 	{
 		free(reminder);
